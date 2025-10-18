@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - FxG ModBot Panel</title>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+    
+    <div class="container">
+        <h1>Statistics (Last 30 Days)</h1>
+        
+        <div class="section">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Bans</th>
+                            <th>Kicks</th>
+                            <th>Warnings</th>
+                            <th>Timeouts</th>
+                            <th>Messages Deleted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (stats.length === 0) { %>
+                            <tr>
+                                <td colspan="6" style="text-align: center;">No statistics available</td>
+                            </tr>
+                        <% } else { %>
+                            <% stats.forEach(stat => { %>
+                                <tr>
+                                    <td><%= new Date(stat.date).toLocaleDateString() %></td>
+                                    <td><%= stat.totalBans %></td>
+                                    <td><%= stat.totalKicks %></td>
+                                    <td><%= stat.totalWarnings %></td>
+                                    <td><%= stat.totalTimeouts %></td>
+                                    <td><%= stat.messagesDeleted %></td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

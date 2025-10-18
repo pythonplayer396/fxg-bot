@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderation Logs - FxG ModBot Panel</title>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+    
+    <div class="container">
+        <h1>Moderation Logs</h1>
+        
+        <div class="section">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Action</th>
+                            <th>Target ID</th>
+                            <th>Moderator ID</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (logs.length === 0) { %>
+                            <tr>
+                                <td colspan="6" style="text-align: center;">No logs found</td>
+                            </tr>
+                        <% } else { %>
+                            <% logs.forEach(log => { %>
+                                <tr>
+                                    <td><%= log.id %></td>
+                                    <td><span class="badge badge-<%= log.action %>"><%= log.action %></span></td>
+                                    <td><code><%= log.targetId %></code></td>
+                                    <td><code><%= log.moderatorId %></code></td>
+                                    <td><%= log.reason %></td>
+                                    <td><%= new Date(log.createdAt).toLocaleString() %></td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <% if (currentPage > 1) { %>
+                    <a href="/logs?page=<%= currentPage - 1 %>" class="btn btn-primary">Previous</a>
+                <% } %>
+                
+                <span style="margin: 0 20px;">Page <%= currentPage %> of <%= totalPages %></span>
+                
+                <% if (currentPage < totalPages) { %>
+                    <a href="/logs?page=<%= currentPage + 1 %>" class="btn btn-primary">Next</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

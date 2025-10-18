@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guild Configuration - FxG ModBot Panel</title>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+    
+    <div class="container">
+        <h1>Guild Configuration</h1>
+        
+        <div class="section">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Guild Name</th>
+                            <th>Guild ID</th>
+                            <th>Log Channel</th>
+                            <th>Anti-Raid</th>
+                            <th>Anti-Ghost Ping</th>
+                            <th>Word Filter</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (guilds.length === 0) { %>
+                            <tr>
+                                <td colspan="6" style="text-align: center;">No guilds configured</td>
+                            </tr>
+                        <% } else { %>
+                            <% guilds.forEach(guild => { %>
+                                <tr>
+                                    <td><%= guild.guildName || 'Unknown' %></td>
+                                    <td><code><%= guild.guildId %></code></td>
+                                    <td><code><%= guild.logChannelId || 'Not set' %></code></td>
+                                    <td>
+                                        <% if (guild.antiRaid && guild.antiRaid.enabled) { %>
+                                            <span class="badge" style="background: #dfd; color: #090;">Enabled</span>
+                                        <% } else { %>
+                                            <span class="badge" style="background: #ddd; color: #666;">Disabled</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (guild.antiGhostPing && guild.antiGhostPing.enabled) { %>
+                                            <span class="badge" style="background: #dfd; color: #090;">Enabled</span>
+                                        <% } else { %>
+                                            <span class="badge" style="background: #ddd; color: #666;">Disabled</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (guild.wordFilter && guild.wordFilter.enabled) { %>
+                                            <span class="badge" style="background: #dfd; color: #090;"><%= guild.wordFilter.words.length %> words</span>
+                                        <% } else { %>
+                                            <span class="badge" style="background: #ddd; color: #666;">Disabled</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

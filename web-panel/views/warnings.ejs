@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warnings - FxG ModBot Panel</title>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+    
+    <div class="container">
+        <h1>Active Warnings</h1>
+        
+        <div class="section">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User ID</th>
+                            <th>Guild ID</th>
+                            <th>Moderator ID</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (warnings.length === 0) { %>
+                            <tr>
+                                <td colspan="7" style="text-align: center;">No active warnings</td>
+                            </tr>
+                        <% } else { %>
+                            <% warnings.forEach(warning => { %>
+                                <tr>
+                                    <td><%= warning.id %></td>
+                                    <td><code><%= warning.userId %></code></td>
+                                    <td><code><%= warning.guildId %></code></td>
+                                    <td><code><%= warning.moderatorId %></code></td>
+                                    <td><%= warning.reason %></td>
+                                    <td><%= new Date(warning.createdAt).toLocaleString() %></td>
+                                    <td>
+                                        <% if (user.userRole === 'admin') { %>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteWarning('<%= warning.id %>')">Clear</button>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        async function deleteWarning(id) {
+            if (!confirm('Are you sure you want to clear this warning?')) return;
+            
+            try {
+                const response = await fetch(`/api/warnings/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    location.reload();
+                } else {
+                    alert('Failed to delete warning');
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

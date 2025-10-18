@@ -1,0 +1,97 @@
+╔═══════════════════════════════════════════════════════════════╗
+║         FxG ModBot Web Panel - Quick Start Guide             ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📦 STEP 1: INSTALL POSTGRESQL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Ubuntu/Debian:
+  sudo apt install postgresql postgresql-contrib
+
+macOS:
+  brew install postgresql
+  brew services start postgresql
+
+
+🗄️ STEP 2: CREATE DATABASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+sudo -u postgres psql
+
+Then run:
+  CREATE DATABASE fxg_modbot;
+  CREATE USER fxg_admin WITH PASSWORD 'YourPassword123';
+  GRANT ALL PRIVILEGES ON DATABASE fxg_modbot TO fxg_admin;
+  \q
+
+
+⚙️ STEP 3: CONFIGURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+cd web-panel
+cp .env.example .env
+nano .env
+
+Edit these:
+  DB_PASSWORD=YourPassword123
+  SESSION_SECRET=random_string_here
+  ADMIN_PASSWORD=your_secure_password
+
+
+📥 STEP 4: INSTALL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+npm install
+
+
+🚀 STEP 5: START
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+npm start
+
+
+🌐 STEP 6: ACCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open browser: http://localhost:3000
+
+Login:
+  Username: admin
+  Password: (what you set in .env)
+
+⚠️  CHANGE PASSWORD AFTER FIRST LOGIN!
+
+
+═══════════════════════════════════════════════════════════════
+
+📋 USEFUL COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Development mode:     npm run dev
+Check PostgreSQL:     sudo systemctl status postgresql
+View logs:            sudo journalctl -u postgresql
+Backup database:      pg_dump -U fxg_admin fxg_modbot > backup.sql
+
+
+🔧 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Port in use?          Change WEB_PORT in .env
+Can't connect?        Check PostgreSQL is running
+Permission denied?    Grant privileges to fxg_admin user
+
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Full guide:          ../WEB_PANEL_GUIDE.md
+Technical docs:      README.md
+Quick reference:     ../WEB_PANEL_SUMMARY.md
+
+
+✨ FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Dashboard with statistics
+✅ Warning management
+✅ Moderation logs
+✅ Staff absence tracking
+✅ Guild configuration
+✅ Statistics & trends
+✅ User management
+✅ Mobile responsive
+✅ Secure authentication
+
+
+🎉 ENJOY YOUR WEB PANEL!
+═══════════════════════════════════════════════════════════════

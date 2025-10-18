@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Absences - FxG ModBot Panel</title>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/nav') %>
+    
+    <div class="container">
+        <h1>Staff Absences</h1>
+        
+        <div class="section">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Reason</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Added By</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (absences.length === 0) { %>
+                            <tr>
+                                <td colspan="6" style="text-align: center;">No active absences</td>
+                            </tr>
+                        <% } else { %>
+                            <% absences.forEach(absence => { %>
+                                <tr>
+                                    <td><code><%= absence.userId %></code></td>
+                                    <td><%= absence.reason %></td>
+                                    <td><%= new Date(absence.startDate).toLocaleDateString() %></td>
+                                    <td><%= new Date(absence.endDate).toLocaleDateString() %></td>
+                                    <td><code><%= absence.addedBy %></code></td>
+                                    <td>
+                                        <% if (new Date(absence.endDate) < new Date()) { %>
+                                            <span class="badge" style="background: #fdd; color: #900;">Expired</span>
+                                        <% } else { %>
+                                            <span class="badge" style="background: #dfd; color: #090;">Active</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

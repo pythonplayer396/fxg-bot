@@ -1,0 +1,22 @@
+<nav>
+    <div class="logo">
+        <span>🤖</span>
+        <span>FxG ModBot</span>
+    </div>
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/warnings">Warnings</a>
+        <a href="/logs">Logs</a>
+        <a href="/absences">Absences</a>
+        <a href="/guilds">Guilds</a>
+        <a href="/statistics">Statistics</a>
+        <% if (user.userRole === 'admin') { %>
+            <a href="/users">Users</a>
+        <% } %>
+        <div class="user-info">
+            <span><%= user.username %></span>
+            <span class="user-role"><%= user.userRole %></span>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
